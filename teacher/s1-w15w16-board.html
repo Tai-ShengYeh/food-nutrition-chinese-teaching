@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>華語寫作 I 第 15＋16 週（合併）流程板：夜市小吃 × 台越市場比一比</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--p:#0891B2;--a:#a04c08;--t:#117a65;--ink:#1b2a2b;--mut:#5a6a6b;--line:#cfd8dc;--bg:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{background:var(--p);color:#fff;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}header .meta{font-size:15px;opacity:.9}
+.master{font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;background:#fff;color:var(--p);border-radius:8px;padding:2px 14px}.master.warn{color:#c00}
+main{display:grid;grid-template-columns:1fr 300px;gap:18px;padding:18px 22px;max-width:1500px;margin:0 auto}
+.blk{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:14px;transition:border-color .2s,box-shadow .2s}
+.blk.active{border-color:var(--a);box-shadow:0 0 0 4px #fbe9dc}.blk.done{opacity:.55}
+.hd{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center}
+.time{font-size:20px;font-weight:700;color:var(--p)}.ttl h2{margin:0;font-size:22px}.sub{color:var(--mut);font-size:15px}
+.timer{text-align:right}.clock{display:block;font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;color:var(--t)}.blk.active .clock.low{color:#c00}
+.go{font:inherit;font-size:15px;padding:4px 12px;border-radius:6px;border:1px solid var(--p);background:#fff;color:var(--p);cursor:pointer}.blk.active .go{background:var(--a);border-color:var(--a);color:#fff}
+.steps{margin:8px 0 6px;padding-left:26px}.steps li{margin:4px 0}
+.links a.lnk{display:inline-block;margin:4px 8px 0 0;padding:4px 12px;border-radius:6px;background:#eaf2f8;color:var(--p);text-decoration:none;font-size:15px;border:1px solid #c9dbe8}.links a.lnk:hover{background:#d9e8f3}
+.show{background:#f7f9fb;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin:6px 0}.showt{font-size:14px;color:var(--mut);margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 9px}.ck{font-size:13px;color:var(--p);font-weight:700}.cv{font-size:17px}
+aside{position:sticky;top:12px;align-self:start}
+.qr{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;margin-bottom:12px;display:none}.qr.show{display:block;border-color:var(--a)}.qr img{width:100%;max-width:250px;display:block;margin:0 auto}
+.qt{font-weight:700;font-size:20px;margin-top:4px}.qn{font-size:14px;color:var(--mut)}.qu{font-size:11px;color:var(--mut);word-break:break-all}
+.roster{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}.roster h3{margin:0 0 6px;font-size:17px}.roster .n{color:var(--a);font-weight:700}
+.stu{display:flex;gap:6px;align-items:center;margin:3px 0}.stu .nm{flex:1;font:inherit;font-size:15px;border:0;border-bottom:1px solid var(--line);padding:2px 4px}.stu input[type=checkbox]{width:20px;height:20px}
+.note{background:#fff8e6;border-left:4px solid var(--a);padding:8px 12px;border-radius:6px;font-size:15px;margin-bottom:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
+@media (max-width:900px){main{grid-template-columns:1fr}aside{position:static}}
+@media print{header,.go,aside{display:none}.qr{display:block}}
+</style></head><body>
+<header><div><h1>華語寫作 I 第 15＋16 週（合併）流程板：夜市小吃 × 台越市場比一比</h1><div class="meta">全班 16–17 人 · 100 分鐘 · 第二節 17:30 下課，通關就可以先走 · 全部在課堂完成、不留回家作業 · 先會說、再寫：不看紙把 2 句說給老師聽才算過關 · 主軸是 W16（環南市場、批發／零售，期末會考）</div></div>
+<div><span class="master" id="master">00:00</span> <button class="go" onclick="toggleMaster()" id="mbtn">上課開始</button></div></header>
+<main>
+<div>
+<div class="note">按每段的「開始這段」會啟動該段倒數，右邊 QR 自動切成那一段學生要掃的。上方總計時從「上課開始」算。</div>
+
+<section class="blk" id="b1" data-min="5" data-qr="">
+  <div class="hd">
+    <div class="time">0–5 分</div>
+    <div class="ttl"><h2>開場：發通關單＋規則提醒</h2><div class="sub">規則跟上週一樣：先會說，再寫；今天兩週的課一起上</div></div>
+    <div class="timer"><span class="clock">05:00</span><button class="go" onclick="startBlock('b1')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>發<b>通關單</b>（A4 雙面，一人一張；通關時整張交回）</li><li>規則跟上週一樣，30 秒講完；說一句：今天兩週一起上，<b>第二節只要說 2 句</b></li><li>看 W14 通關單紀錄：<b>只過第 1 句</b>、<b>沒說就走</b>的人，在點名格做記號 → 65 分先叫他們</li></ol><div class="show"><div class="showt">投影：今天的規則（跟上週一樣）</div><div class="cards"><div class="card"><div class="ck">今天</div><div class="cv">先會說，再寫（W15＋W16 一起上）</div></div><div class="card"><div class="ck">過關</div><div class="cv">不看紙，把 2 句說給老師聽 → 老師簽名</div></div><div class="card"><div class="ck">說不出來</div><div class="cv">沒關係，回去跟同學再練，老師會再叫你</div></div><div class="card"><div class="ck">不用做</div><div class="cv">今天不用打 Edcafe，也沒有舊帳</div></div></div></div>
+  <div class="links"><a class="lnk" target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/food-nutrition-chinese-teaching/teacher/s1-w15w16-pass-sheet.pdf">W15＋W16 通關單 PDF（列印用） ↗</a></div>
+</section>
+<section class="blk" id="b2" data-min="7" data-qr="">
+  <div class="hd">
+    <div class="time">5–12 分</div>
+    <div class="ttl"><h2>① 不用手機小測 5 題（W14 複習）</h2><div class="sub">手機在籃子；寫在通關單正面，只寫 A／B／C，不算分數</div></div>
+    <div class="timer"><span class="clock">07:00</span><button class="go" onclick="startBlock('b2')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>限 4 分鐘；老師唸答案，學生自己改，錯的題號圈起來</li><li>答案在本地教師檔（W15W16_不用手機小測_教師用.md），<b>不要投影</b></li><li>舉手統計每題答錯的人，記在下面備註</li></ol><div class="show"><div class="showt">投影：在通關單上寫 1–5 題的答案</div><div class="cards"><div class="card"><div class="ck">1</div><div class="cv">「超標」的意思是？ A 檢查完全合格　B 數量還不夠　C 超過法定的量</div></div><div class="card"><div class="ck">2</div><div class="cv">「恐慌」是什麼樣的心情？ A 非常害怕　B 非常開心　C 有一點無聊</div></div><div class="card"><div class="ck">3</div><div class="cv">看到「致癌油」這種嚇人的標題，第一步？ A 馬上把家裡的油全丟掉　B 先查原始報導、找重點句　C 立刻轉發給朋友</div></div><div class="card"><div class="ck">4</div><div class="cv">請不要把油加熱到冒煙，＿＿有害物質會增加。 A 因為　B 先　C 可是</div></div><div class="card"><div class="ck">5</div><div class="cv">炸油已經用了很多次，應該怎麼做？ A 繼續用　B 更換新的　C 送給別人</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b3" data-min="6" data-qr="">
+  <div class="hd">
+    <div class="time">12–18 分</div>
+    <div class="ttl"><h2>上週口說回饋（不點名）＋今天的句型</h2><div class="sub">老師挑 1–2 個上週最多人卡住的字或句子，用一句範例說明</div></div>
+    <div class="timer"><span class="clock">06:00</span><button class="go" onclick="startBlock('b3')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>先肯定上週大家<b>把提醒說給真的人聽</b>；挑 1–2 個最多人卡住的地方，寫一句範例在白板（不念名字）</li><li>帶出今天的句型：「＿＿，但是＿＿」「吃起來＿＿」，全班跟老師念 2 次</li><li>先念詞：夜市、小吃、熱鬧、聞名、攤位、批發、零售、相同、不同</li></ol><div class="show"><div class="showt">投影：今天的句型（第二節要用嘴巴說）</div><div class="cards"><div class="card"><div class="ck">比較</div><div class="cv">台灣的市場＿＿，但是我家鄉的市場＿＿。</div></div><div class="card"><div class="ck">介紹</div><div class="cv">我家鄉的市場有＿＿，吃起來＿＿。</div></div><div class="card"><div class="ck">挑戰</div><div class="cv">凌晨＿＿來批發，白天＿＿來零售。</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b4" data-min="12" data-qr="w15">
+  <div class="hd">
+    <div class="time">18–30 分</div>
+    <div class="ttl"><h2>W15 夜市快讀：四段，每段一句大意</h2><div class="sub">閱讀方法：段落大意＝這一段最想讓我知道的一件事（期末參-5 會考）</div></div>
+    <div class="timer"><span class="clock">12:00</span><button class="go" onclick="startBlock('b4')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>預測題舉手，人數記在備註 → 學生掃 QR 開 W15 課件，<b>先填「學號 姓名」</b>；詞彙卡跟讀：小吃、夜市、攤位、熱鬧、特色、聞名、品嘗</li><li>老師帶讀四段（每段 1 分鐘）→ 公布預測（B：三個）；兩人在通關單正面寫<b>第 1 段、第 3 段</b>的大意</li><li><b>白板登記</b>：每人想一道家鄉市場或夜市吃得到的小吃，寫在白板，<b>不能跟別人一樣</b>，先寫先贏（第二節第 2 句要用）</li></ol><div class="show"><div class="showt">投影：預測題（舉手猜，先不公布）</div><div class="cards"><div class="card"><div class="ck">題目</div><div class="cv">在台北的萬華區，走路可以連續逛幾個夜市？</div></div><div class="card"><div class="ck">A</div><div class="cv">一個</div></div><div class="card"><div class="ck">B</div><div class="cv">三個</div></div><div class="card"><div class="ck">C</div><div class="cv">十個</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b5" data-min="15" data-qr="w16">
+  <div class="hd">
+    <div class="time">30–45 分</div>
+    <div class="ttl"><h2>W16 第 1–2 段：環南市場、批發與零售</h2><div class="sub">期末會考：「批發」和「零售」不要搞混（大量賣給商家／少量賣給一般人）</div></div>
+    <div class="timer"><span class="clock">15:00</span><button class="go" onclick="startBlock('b5')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>預測題舉手 → 換開 W16 課件；詞彙卡跟讀：市場、攤位、批發、零售、改建、半世紀、相同、不同、新鮮</li><li>讀第 1 段 → 公布預測（B：一千三百多個）；問：「改建」以後市場變得怎麼樣？</li><li>讀第 2 段：在通關單正面填「<b>凌晨誰來批發？白天誰來零售？</b>」；用手勢記：批發＝兩手抱一大箱、零售＝手指拿一點點</li><li>兩人說：你家鄉的市場有沒有批發？</li></ol><div class="show"><div class="showt">投影：預測題（舉手猜，先不公布）</div><div class="cards"><div class="card"><div class="ck">題目</div><div class="cv">台北的環南市場最多的時候，有多少個攤位？</div></div><div class="card"><div class="ck">A</div><div class="cv">一百三十個</div></div><div class="card"><div class="ck">B</div><div class="cv">一千三百個</div></div><div class="card"><div class="ck">C</div><div class="cv">一萬三千個</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b6" data-min="5" data-qr="">
+  <div class="hd">
+    <div class="time">45–50 分</div>
+    <div class="ttl"><h2>休息</h2><div class="sub"></div></div>
+    <div class="timer"><span class="clock">05:00</span><button class="go" onclick="startBlock('b6')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>請大家站起來、喝水；老師把白板清空（保留登記的小吃），準備寫關鍵詞</li></ol>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b7" data-min="5" data-qr="">
+  <div class="hd">
+    <div class="time">50–55 分</div>
+    <div class="ttl"><h2>公布今日通關卡</h2><div class="sub">①② 老師簽名、③ 寫完交回就可以先走；最晚 17:30 一定下課</div></div>
+    <div class="timer"><span class="clock">05:00</span><button class="go" onclick="startBlock('b7')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>先講通關卡，讓大家知道<b>今天怎樣可以早點回台南</b></li><li>問：<b>今天誰要趕車？</b>請舉手，老師在點名格旁邊做記號；這幾位 72 分先叫</li><li>提醒：說的是<b>你自己家鄉</b>的市場，每個人說的不一樣</li></ol><div class="show"><div class="showt">投影：今日通關卡</div><div class="cards"><div class="card"><div class="ck">① 學習單</div><div class="cv">正面小測＋夜市大意＋批發零售＋家鄉市場＋比較表寫完 → 老師簽名</div></div><div class="card"><div class="ck">② 說給老師聽</div><div class="cv">紙交給老師，不看紙說第 1、2 句 → 老師打勾、簽名</div></div><div class="card"><div class="ck">③ 寫下來</div><div class="cv">簽名以後，把你剛剛說的句子寫下來 → 整張交給老師</div></div><div class="card"><div class="ck">時間</div><div class="cv">65 分開始練習，72 分開始一排一排說給老師聽</div></div><div class="card"><div class="ck">要趕車的人</div><div class="cv">現在舉手，72 分第一個說</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b8" data-min="10" data-qr="w16">
+  <div class="hd">
+    <div class="time">55–65 分</div>
+    <div class="ttl"><h2>W16 第 3–4 段：家鄉市場三件事＋比較表</h2><div class="sub">讀本二＝你自己；比較表三欄：相同／台灣不同／越南不同</div></div>
+    <div class="timer"><span class="clock">10:00</span><button class="go" onclick="startBlock('b8')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>讀第 3 段：在通關單寫家鄉市場三件事：<b>在哪裡、幾點開、賣什麼最多</b>（3 分鐘）</li><li>讀第 4 段 → 兩人在通關單填<b>三欄比較表</b>：相同 1 條、台灣不同 1 條、越南不同 1 條</li><li>老師巡堂：寫<b>自己家鄉</b>的真實情況，跟同桌不一樣沒關係；寫完給老師簽 ①</li></ol>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b9" data-min="7" data-qr="">
+  <div class="hd">
+    <div class="time">65–72 分</div>
+    <div class="ttl"><h2>Ａ・Ｂ 練習：先用嘴巴，不要寫</h2><div class="sub">全班跟老師念 → 兩人互相說；手機、課本蓋起來</div></div>
+    <div class="timer"><span class="clock">07:00</span><button class="go" onclick="startBlock('b9')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li><b>Ａ 跟老師念</b>：老師示範（例：台灣的市場在室內，很乾淨，但是我家鄉的市場在路邊，早上四點就開。我家鄉的市場有河粉，吃起來很香。），全班念 3 次</li><li><b>Ｂ 兩人互相說</b>：看自己的比較表決定第 1 句說哪個不同，第 2 句用白板上自己登記的小吃；同學在通關單上幫忙打勾</li><li><b>同時</b>：老師先叫 <b>W14 只過第 1 句／沒說就走</b>的人上來，補說 W14 的兩句提醒（請不要⋯因為⋯／要⋯因為⋯），結果記在 W14 紀錄</li><li>71 分：把投影換成<b>只有關鍵詞</b>（下一段），準備一排一排叫上來</li></ol><div class="show"><div class="showt">投影：今天要會說的句子</div><div class="cards"><div class="card"><div class="ck">第 1 句（比較）</div><div class="cv">台灣的市場＿＿，但是我家鄉的市場＿＿。</div></div><div class="card"><div class="ck">第 2 句（介紹）</div><div class="cv">我家鄉的市場有＿＿（白板上你登記的小吃），吃起來＿＿。</div></div><div class="card"><div class="ck">第 3 句（挑戰）</div><div class="cv">凌晨＿＿來批發，白天＿＿來零售。</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b10" data-min="24" data-qr="w16">
+  <div class="hd">
+    <div class="time">72–96 分</div>
+    <div class="ttl"><h2>Ｃ 說給老師聽（口說過關）＋ Ｄ 過關的人寫下來</h2><div class="sub">一排一排叫上來，一次一位，每人大約 1 分鐘；紙交給老師，學生只能看白板的關鍵詞</div></div>
+    <div class="timer"><span class="clock">24:00</span><button class="go" onclick="startBlock('b10')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li><b>先叫要趕車的人</b>，再<b>一排一排叫</b>（一次 3–4 人到前面）；其他人留在座位兩人互練，不要全班排隊</li><li><b>在座位等的人</b>：兩人互練，或掃右邊 QR 做 W16 課件小遊戲（只開課件）；<b>輪到你上台時手機留在座位</b></li><li>學生把<b>通關單交給老師</b>，看著老師說第 1、2 句；老師在紙上打勾（不看紙就說／看關鍵詞說／還要再練）</li><li><b>過關</b>：第 1 句有「但是」、第 2 句有小吃＋味道 → 在紙上<b>記下他說的不同點、小吃</b> → 簽名，回座位把剛剛說的句子<b>寫下來</b>，寫完整張交回就可以走</li><li><b>還要再練</b>：卡住大約 10 秒就指出那個詞，請他回去跟同學練；小錯不用糾正，意思清楚就算</li><li><b>全班都說過第 1 次以後</b>，才聽第 2 次；已經過關的可以陪還沒過的同學練（他也過關 → 加平時分）</li><li><b>馬上要走的人</b>：只說第 1 句，紙上記「只過第 1 句」；<b>沒說就走的</b>：通關單照收，記「未說」，W17 開場第一個叫他</li><li>第 3 句（挑戰：批發／零售）等全班第 1 輪說完、還有時間再聽</li></ol><div class="show"><div class="showt">投影：只留關鍵詞（不要放完整句子）</div><div class="cards"><div class="card"><div class="ck">第 1 句</div><div class="cv">台灣的市場 → 但是 → 我家鄉的市場</div></div><div class="card"><div class="ck">第 2 句</div><div class="cv">我家鄉的市場有 → 吃起來</div></div><div class="card"><div class="ck">第 3 句（挑戰）</div><div class="cv">凌晨 → 批發 → 白天 → 零售</div></div></div></div>
+  <div class="links"></div>
+</section>
+<section class="blk" id="b11" data-min="4" data-qr="">
+  <div class="hd">
+    <div class="time">96–100 分</div>
+    <div class="ttl"><h2>收尾：還在寫的寫完、收通關單 → 下課</h2><div class="sub">老師簽名以後才寫；寫剛剛說的，不要換句子</div></div>
+    <div class="timer"><span class="clock">04:00</span><button class="go" onclick="startBlock('b11')">開始這段</button></div>
+  </div>
+  <ol class="steps"><li>寫③的時候<b>手機收起來</b>，寫剛剛自己說的句子</li><li>寫完<b>整張交給老師</b>就可以下課，不用再排隊簽名</li><li>預告：下週（12/31）W17 是最後一課＋期末複習</li><li>17:30 還沒過關的照常下課，W17 開場 5 分鐘再說一次</li><li>下課後把備註填好：實到幾人、幾人第 1 次就過、幾人要再練、W14 補說的人過了沒、誰沒說就走</li></ol>
+  <div class="links"></div>
+</section>
+<div class="roster"><h3>點名 <span class="n" id="cnt">0</span>/17　<span class="sub">本週目標：全班通關（① 學習單 ② 說給老師聽 ③ 寫下來，①② 老師簽名、③ 寫完交回）</span></h3><label class="stu"><input type="checkbox" data-i="0"><input class="nm" type="text" placeholder="學生 1" data-i="0"></label><label class="stu"><input type="checkbox" data-i="1"><input class="nm" type="text" placeholder="學生 2" data-i="1"></label><label class="stu"><input type="checkbox" data-i="2"><input class="nm" type="text" placeholder="學生 3" data-i="2"></label><label class="stu"><input type="checkbox" data-i="3"><input class="nm" type="text" placeholder="學生 4" data-i="3"></label><label class="stu"><input type="checkbox" data-i="4"><input class="nm" type="text" placeholder="學生 5" data-i="4"></label><label class="stu"><input type="checkbox" data-i="5"><input class="nm" type="text" placeholder="學生 6" data-i="5"></label><label class="stu"><input type="checkbox" data-i="6"><input class="nm" type="text" placeholder="學生 7" data-i="6"></label><label class="stu"><input type="checkbox" data-i="7"><input class="nm" type="text" placeholder="學生 8" data-i="7"></label><label class="stu"><input type="checkbox" data-i="8"><input class="nm" type="text" placeholder="學生 9" data-i="8"></label><label class="stu"><input type="checkbox" data-i="9"><input class="nm" type="text" placeholder="學生 10" data-i="9"></label><label class="stu"><input type="checkbox" data-i="10"><input class="nm" type="text" placeholder="學生 11" data-i="10"></label><label class="stu"><input type="checkbox" data-i="11"><input class="nm" type="text" placeholder="學生 12" data-i="11"></label><label class="stu"><input type="checkbox" data-i="12"><input class="nm" type="text" placeholder="學生 13" data-i="12"></label><label class="stu"><input type="checkbox" data-i="13"><input class="nm" type="text" placeholder="學生 14" data-i="13"></label><label class="stu"><input type="checkbox" data-i="14"><input class="nm" type="text" placeholder="學生 15" data-i="14"></label><label class="stu"><input type="checkbox" data-i="15"><input class="nm" type="text" placeholder="學生 16" data-i="15"></label><label class="stu"><input type="checkbox" data-i="16"><input class="nm" type="text" placeholder="學生 17" data-i="16"></label></div>
+<div class="roster"><h3>今天記下來（小測錯最多的題、兩題預測人數、白板登記的小吃、W14 補說的人過了沒、口說：幾人第 1 次就過／幾人要再練／誰沒說就走、最多人卡住的字）</h3><textarea id="memo" style="width:100%;height:90px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:6px"></textarea></div>
+</div>
+<aside>
+<div class="qr" id="qr-w15"><img src="data:image/png;base64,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" alt="QR"><div class="qt">W15 課件：台灣小吃文化</div><div class="qn">第一次會問姓名：填「學號 姓名」</div><div class="qu">https://tai-shengyeh.github.io/food-nutrition-chinese-teaching/s1/semester1_lessons/w15_%E5%8F%B0%E7%81%A3%E5%B0%8F%E5%90%83%E6%96%87%E5%8C%96.html</div></div><div class="qr" id="qr-w16"><img src="data:image/png;base64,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" alt="QR"><div class="qt">W16 課件：台越飲食比較</div><div class="qn">第一次會問姓名：填「學號 姓名」</div><div class="qu">https://tai-shengyeh.github.io/food-nutrition-chinese-teaching/s1/semester1_lessons/w16_%E5%8F%B0%E8%B6%8A%E9%A3%B2%E9%A3%9F%E6%AF%94%E8%BC%83.html</div></div>
+<div class="roster"><h3>連結備忘</h3><div style="font-size:14px"><a target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/food-nutrition-chinese-teaching/teacher/s1-w15w16-pass-sheet.pdf">W15＋W16 通關單 PDF</a> · <a target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/food-nutrition-chinese-teaching/s1/semester1_lessons/w15_%E5%8F%B0%E7%81%A3%E5%B0%8F%E5%90%83%E6%96%87%E5%8C%96.html">W15 課件</a> · <a target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/food-nutrition-chinese-teaching/s1/semester1_lessons/w16_%E5%8F%B0%E8%B6%8A%E9%A3%B2%E9%A3%9F%E6%AF%94%E8%BC%83.html">W16 課件</a> · <a target="_blank" rel="noopener" href="https://create.kahoot.it/details/c4a83ddd-102d-472a-b1e8-ce543449b37b">Kahoot W15（備用）</a> · <a target="_blank" rel="noopener" href="https://create.kahoot.it/details/eaa01ea0-cbee-4b56-8cd4-98078e877fc2">Kahoot W16（備用）</a></div></div>
+</aside>
+</main>
+<footer>D:/course/食品營養華語文獻閱讀/midterm_s1_chinese/W15W16_上課流程板.html · 由 build_board.py 產生 · 點名與備註只存在這台電腦的瀏覽器</footer>
+<script>
+'use strict';
+const KEY='zh_w15w16_board';const TOTAL=100;
+let st=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+document.querySelectorAll('.stu').forEach(l=>{const cb=l.querySelector('[type=checkbox]'),nm=l.querySelector('.nm');const i=cb.dataset.i;
+  cb.checked=!!(st.present||{})[i]; nm.value=(st.names||{})[i]||'';
+  cb.onchange=()=>{st.present=st.present||{};st.present[i]=cb.checked;save();cnt();};
+  nm.oninput=()=>{st.names=st.names||{};st.names[i]=nm.value;save();};});
+function cnt(){document.getElementById('cnt').textContent=Object.values(st.present||{}).filter(Boolean).length;}cnt();
+const memo=document.getElementById('memo');memo.value=st.memo||'';memo.oninput=()=>{st.memo=memo.value;save();};
+let mStart=st.mStart||null;const mEl=document.getElementById('master'),mBtn=document.getElementById('mbtn');
+function toggleMaster(){ if(mStart){mStart=null;mBtn.textContent='上課開始';} else {mStart=Date.now();mBtn.textContent='重設';} st.mStart=mStart;save(); }
+if(mStart)mBtn.textContent='重設';
+let cur=null,curEnd=0;
+function showQr(k){document.querySelectorAll('.qr').forEach(q=>q.classList.toggle('show',q.id==='qr-'+k));}
+function startBlock(id){
+  document.querySelectorAll('.blk').forEach(b=>{ if(b.id===id){b.classList.add('active');b.classList.remove('done');} else if(b.classList.contains('active')){b.classList.remove('active');b.classList.add('done');} });
+  const b=document.getElementById(id);cur=b;curEnd=Date.now()+Number(b.dataset.min)*60000;if(b.dataset.qr)showQr(b.dataset.qr);
+  if(!mStart){mStart=Date.now();st.mStart=mStart;save();mBtn.textContent='重設';}
+}
+function fmt(ms){const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+setInterval(()=>{
+  if(mStart){const el=Date.now()-mStart;mEl.textContent=fmt(el);mEl.classList.toggle('warn',el>TOTAL*60000);}
+  if(cur){const left=curEnd-Date.now();const c=cur.querySelector('.clock');c.textContent=fmt(left);c.classList.toggle('low',left<120000);}
+},500);
+if('w15')showQr('w15');
+</script></body></html>

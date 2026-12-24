@@ -6,6 +6,8 @@
 
 播放器支援播放／暫停、拖曳、調速、上一幕／下一幕、重新開始。題目先呈現，停下後按繼續才揭答。每章的`player.html`、`index.html`與`assets/`需一起保留。手寫字型動畫不是漢字筆順教學。
 
+播放頁的紙張會配合視窗高度縮放，讓播放鍵留在畫面內。若重新產生`player.html`，請在repo根目錄再執行一次`python tools/fit_handwrite_player.py "s1/semester1_lessons/handwrite/*/player.html"`（可重複執行）。
+
 原課文、既有影片、遊戲、寫作與追蹤程式維持原樣；入口由`../handwrite_links.js`加入。微課短文為教學改寫與新增練習，模擬圖表與包裝均有標示。W11明示原課文的先後矛盾，依FAO／Codex定義整理為先冷凍、再包冰。
 
 W16／W17練習字數採中文字、不含標點，與原寫作區計數器不同，繳交規則依教師指定。來源與使用方式詳見`about.html`。

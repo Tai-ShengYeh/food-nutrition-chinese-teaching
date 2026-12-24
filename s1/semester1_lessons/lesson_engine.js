@@ -45,6 +45,9 @@
   .note{background:${tint(ACC)};border-left:4px solid var(--brand);border-radius:8px;padding:12px 16px;font-size:.92rem;color:var(--brown);margin-top:8px;}
   .reading h3.rsub{font-size:1.06rem;color:${shade(ACC,-34)};margin:16px 0 6px;padding-left:10px;border-left:4px solid var(--brand);}
   .wordcount{font-size:.8rem;color:var(--mut);margin:2px 0 12px;}
+  #vocab{scroll-margin-top:68px;}
+  #vocab .lead{color:var(--brown);}
+  #vocab .lead span{display:inline-block;}
   .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
   .vc{border:1px solid var(--line);border-radius:12px;padding:14px;background:#FCFEF8;}
   .vc .w{font-size:1.22rem;font-weight:900;}
@@ -117,8 +120,11 @@
   .pager a{text-decoration:none;font-weight:700;font-size:.9rem;color:${shade(ACC,-34)};background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px 18px;}
   .pager a:hover{border-color:var(--brand);}
   .pager a.disabled{opacity:.4;pointer-events:none;}
-  .spk{border:0;background:transparent;cursor:pointer;font-size:1rem;padding:2px 5px;border-radius:6px;line-height:1;}
-  .spk:hover{background:${tint(ACC)};}
+  .spk{border:0;background:transparent;cursor:pointer;font-size:1rem;padding:6px;border-radius:8px;line-height:1;flex:none;}
+  .spk:hover,.spk.playing{background:${tint(ACC)};}
+  .spk.playing,.spk:focus-visible{outline:2px solid var(--brown);}
+  .spk-notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;width:max-content;max-width:90vw;padding:10px 16px;background:var(--ink);color:white;border-radius:12px;}
+  .spk-notice:empty{display:none}
   .chartbox{background:#FCFEF8;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;}
   .chartbox .ct{font-weight:900;font-size:.92rem;color:${shade(ACC,-34)};margin-bottom:10px;}
   .chartbox .csrc{font-size:.72rem;color:var(--mut);margin-top:8px;}
@@ -204,7 +210,7 @@
     </section>
 
     <section id="vocab"><h2>🔑 核心詞彙 · ${W.vocab.length} 個</h2>
-      <p class="lead">中文、拼音、越南文（tiếng Việt）、解釋與例句。</p>
+      <p class="lead">點 🔊 聽台灣華語發音。<span lang="vi">Bấm 🔊 để nghe phát âm.</span></p>
       <div class="vgrid" id="vgrid"></div>
     </section>
 
@@ -376,25 +382,46 @@
     });
   }
 
-  /* ---------- 發音（Web Speech 聽力輔助；裝置沒有中文語音時按了沒聲音，不影響其他功能） ---------- */
-  const hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
-  function speak(t){
-    if(!hasTTS||!t)return;
-    try{
-      speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance(t);
-      const v=speechSynthesis.getVoices().find(x=>/^zh([-_]|$)|cmn/i.test(x.lang||''));
-      if(v)u.voice=v;
-      u.lang='zh-TW';u.rate=.85;
-      speechSynthesis.speak(u);
-    }catch(e){}
+  /* ---------- 核心詞彙與配對共用 ElevenLabs Katie 台灣華語錄音 ---------- */
+  function speaker(word){
+    const label='聽「'+esc(word)+'」的發音';
+    return `<button type="button" class="spk" data-t="${esc(word)}" title="${label}" aria-label="${label}">🔊</button>`;
   }
-  if(hasTTS){
-    document.addEventListener('click',e=>{
-      const b=e.target.closest('.spk');
-      if(b){e.stopPropagation();e.preventDefault();speak(b.dataset.t);}
-    },true);
+  const notice=el('<div class="spk-notice" role="status"></div>');
+  document.body.appendChild(notice);
+  let activeClip=null, noticeTimer;
+  function stopClip(){
+    if(!activeClip)return;
+    const {audio,button}=activeClip;
+    activeClip=null;
+    audio.pause();
+    button.classList.remove('playing');
   }
+  function speak(button){
+    stopClip();
+    clearTimeout(noticeTimer);
+    notice.textContent='';
+    const word=button.dataset.t;
+    const audio=new Audio('vocab-audio/'+encodeURIComponent(word)+'.mp3');
+    activeClip={audio,button};
+    button.classList.add('playing');
+    const finish=failed=>{
+      if(activeClip?.audio!==audio)return;
+      stopClip();
+      if(failed){
+        notice.textContent='「'+word+'」無法播放，請再點一次。';
+        noticeTimer=setTimeout(()=>{notice.textContent='';},4000);
+      }
+    };
+    audio.onended=()=>finish(false);
+    audio.onerror=()=>finish(true);
+    audio.play().catch(()=>finish(true));
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('#vgrid .spk, #g1L .spk');
+    if(b){e.stopPropagation();e.preventDefault();speak(b);}
+  },true);
+  window.addEventListener('pagehide',stopClip);
 
   /* ---------- 鍵盤操作：Enter／空白鍵等同點擊（選項與配對卡） ---------- */
   document.addEventListener('keydown',e=>{
@@ -423,7 +450,7 @@
   document.getElementById('wcReading').textContent='📏 課文約 '+plainReading().replace(/[\s\n【】]/g,'').length+' 字';
   const vg=document.getElementById('vgrid');
   W.vocab.forEach(v=>vg.insertAdjacentHTML('beforeend',
-    `<div class="vc"><div class="w">${esc(v.w)}${hasTTS?` <button class="spk" data-t="${esc(v.w)}" title="聽發音">🔊</button>`:''}</div><div class="py">${esc(v.py)}</div><div class="vn">🇻🇳 ${esc(v.vn)}</div><div class="ex">${esc(v.df)}${v.ex?`<br><span style="color:var(--mut)">例：${esc(v.ex)}</span>`:''}</div></div>`));
+    `<div class="vc"><div class="w">${esc(v.w)} ${speaker(v.w)}</div><div class="py">${esc(v.py)}</div><div class="vn">🇻🇳 ${esc(v.vn)}</div><div class="ex">${esc(v.df)}${v.ex?`<br><span style="color:var(--mut)">例：${esc(v.ex)}</span>`:''}</div></div>`));
 
   /* ---------- G1 match ---------- */
   (function(){
@@ -435,7 +462,7 @@
       document.getElementById('g1done').classList.remove('show');
       const L=document.getElementById('g1L'),R=document.getElementById('g1R');L.innerHTML='';R.innerHTML='';
       shuffle(pairs).forEach(p=>{const e=document.createElement('div');e.className='item';e.tabIndex=0;e.setAttribute('role','button');e.dataset.zh=p.zh;
-        e.innerHTML=`<span><span class="zh">${esc(p.zh)}</span><span class="py">${esc(p.py||'')}</span></span>${hasTTS?`<button class="spk" data-t="${esc(p.zh)}" title="聽發音">🔊</button>`:''}`;e.onclick=()=>pick(e,'L');L.appendChild(e);});
+        e.innerHTML=`<span><span class="zh">${esc(p.zh)}</span><span class="py">${esc(p.py||'')}</span></span>${speaker(p.zh)}`;e.onclick=()=>pick(e,'L');L.appendChild(e);});
       shuffle(pairs).forEach(p=>{const e=document.createElement('div');e.className='item';e.tabIndex=0;e.setAttribute('role','button');e.dataset.zh=p.zh;
         e.innerHTML=`<span class="df">${esc(p.df)}</span>`;e.onclick=()=>pick(e,'R');R.appendChild(e);});
     }

@@ -42,6 +42,9 @@
   .reading p{margin-bottom:14px;}
   .reading ruby rt{font-size:.6em;color:${shade(ACC,-30)};font-weight:700;}
   .kw{background:#FEF3C7;border-bottom:2px solid var(--gold);border-radius:3px;padding:0 2px;font-weight:700;}
+  .vg{display:block;background:#fff;border:2px solid var(--brand);border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-weight:700;color:var(--brand);text-decoration:none;}
+  .vg:hover{background:${tint(ACC)};}
+  .vg span{display:block;font-size:.82rem;font-weight:500;color:var(--brown);}
   .note{background:${tint(ACC)};border-left:4px solid var(--brand);border-radius:8px;padding:12px 16px;font-size:.92rem;color:var(--brown);margin-top:8px;}
   .reading h3.rsub{font-size:1.06rem;color:${shade(ACC,-34)};margin:16px 0 6px;padding-left:10px;border-left:4px solid var(--brand);}
   .wordcount{font-size:.8rem;color:var(--mut);margin:2px 0 12px;}
@@ -156,6 +159,8 @@
   function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;}
 
   /* ---------- build skeleton ---------- */
+  // 分段導讀影片：weeks.js 該週有 vg 才顯示入口（頁面在 video-guide/wNN.html）
+  const VG=((window.S2_WEEKS||[]).find(x=>x.wk===W.week)||{}).vg?'video-guide/w'+String(W.week).padStart(2,'0')+'.html':'';
   const totalGames=5;
   document.body.innerHTML=`
   <div class="top"><div class="wrap">
@@ -197,6 +202,7 @@
     </section>`:''}
 
     <section id="read"><h2>📖 課文 · ${esc(W.readingTitle||W.theme)}</h2>
+      ${VG?`<a class="vg" href="${VG}">🎬 先看導讀影片（約 1 分鐘，會停兩次請你作答）<span lang="vi">Xem video hướng dẫn trước khi đọc</span></a>`:''}
       <p class="lead">先讀一遍，再讀第二遍。黃色的詞是本週重點。</p>
       <div class="reading" id="readBody"></div>
       <div class="wordcount" id="wcReading"></div>

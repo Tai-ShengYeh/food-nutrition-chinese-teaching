@@ -64,7 +64,8 @@ footer{color:#66785A;font-size:.8rem;margin-top:26px;text-align:center;}
     h+=`<div class="unit" style="--u:${U[k].color}">${esc(U[k].name)}</div><div class="grid">`;
     L.filter(x=>x.u===k).forEach(x=>{
       const title=x.f?`<a href="${encodeURI(x.f)}">${esc(x.t)}</a>`:esc(x.t);
-      const ex=(x.ex||[]).map(e=>`<a href="${esc(e[1])}" target="_blank" rel="noopener">${esc(e[0])} ↗</a>`).join('');
+      const vg=x.vg?`<a href="video-guide/w${String(x.wk).padStart(2,'0')}.html">🎬 導讀影片</a>`:'';
+      const ex=vg+(x.ex||[]).map(e=>`<a href="${esc(e[1])}" target="_blank" rel="noopener">${esc(e[0])} ↗</a>`).join('');
       h+=`<div class="card ${x.f?'ready':'soon'}" style="--u:${U[k].color}">
         <div class="top"><span class="wk">WEEK ${x.wk}</span><span class="st">${x.f?'互動課件':'課件製作中'}</span></div>
         <div class="ic">${x.ic}</div><h3>${title}</h3>

@@ -2,7 +2,7 @@
 
 只新增 W01–W05、W10–W17（13 支），不製作考試週 W09／W18。W06–W08 的原 HTML、YouTube ID 與共用 lesson_engine.js 都保持逐位元相同。
 
-每支為 1280×720 H.264/AAC，9 個旁白段落，約 1 分 34 秒至 1 分 42 秒；Microsoft Hanhan Desktop 繁體中文合成旁白，完整燒錄字幕與句級實測同步 SRT／VTT。拼音、越南文是詞彙支援，不是完整越南文配音。
+每支為 1280×720 H.264/AAC，9 個旁白段落，約 1 分 20 秒至 1 分 45 秒；ElevenLabs Katie（台灣華語、eleven_v4）旁白，完整燒錄字幕與句級實測同步 SRT／VTT。拼音、越南文是詞彙支援，不是完整越南文配音。
 
 ## 影片
 
@@ -32,7 +32,7 @@
 
 ## 重製與驗收
 
-在 repo 根目錄執行。需要 Python Pillow/fonttools、ffmpeg、node、Playwright Chromium；合成語音需要 WSL 可呼叫 Windows PowerShell 的 Microsoft Hanhan Desktop。Chinese font 預設 Windows 微軟正黑體，Latin/Vietnamese 預設 DejaVu Sans；可用 FOOD_FONT／FOOD_LATIN_FONT 指定合法可用字型。
+在 repo 根目錄執行。需要 Python Pillow/fonttools、ffmpeg、node、Playwright Chromium；旁白為 ElevenLabs Katie 預錄：把每幕音檔放成 `<FOOD_VOICE_DIR>/wNN/speech-000.wav`…`speech-008.wav`（44.1 kHz 單聲道），再設定環境變數 FOOD_VOICE_DIR 執行；未設定時才退回 WSL 呼叫 Windows PowerShell 的 Microsoft Hanhan Desktop。Chinese font 預設 Windows 微軟正黑體，Latin/Vietnamese 預設 DejaVu Sans；可用 FOOD_FONT／FOOD_LATIN_FONT 指定合法可用字型。
 
 ```sh
 python tools/render_food_animations.py 1 2 3 4 5

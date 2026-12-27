@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Reproducible narrated pencil-style lessons. Pillow/fonttools, ffmpeg, Windows Hanhan TTS.
+"""Reproducible narrated pencil-style lessons. Pillow/fonttools, ffmpeg; narration from FOOD_VOICE_DIR
+(pre-recorded wav per scene) or, without it, Windows Hanhan TTS via WSL.
 Original W06–08 reference videos inform paper/ink palette and scene grammar, not copied art.
 Run: python tools/render_food_animations.py 1 2 ... (default: all remaining weeks).
 """
 from pathlib import Path
-import sys,json,math,subprocess,wave,os,re,random
+import sys,json,math,subprocess,wave,os,re,random,shutil
 from functools import lru_cache
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from fontTools.ttLib import TTFont
@@ -12,6 +13,7 @@ from food_animation_content import CONTENT
 ROOT=Path(__file__).resolve().parents[1]; ASSETS=ROOT/'s1/semester1_lessons/animations'
 FPS=6; W,H=1280,720
 FONT=os.environ.get('FOOD_FONT','/mnt/c/Windows/Fonts/msjh.ttc');LATIN=os.environ.get('FOOD_LATIN_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+VOICE_DIR=os.environ.get('FOOD_VOICE_DIR');VOICE_LABEL=os.environ.get('FOOD_VOICE_LABEL','ElevenLabs Katie · Taiwan Mandarin · eleven_v4')
 INK='#51463d';RED='#b9755e';BLUE='#87abb6';GREEN='#96aa8d';PAPER='#f4eee3';GOLD='#d7b77e'
 CJK=TTFont(FONT,fontNumber=0).getBestCmap() or {};LAT=TTFont(LATIN).getBestCmap() or {}
 @lru_cache(maxsize=64)
@@ -267,16 +269,20 @@ def stamp(t,sep=','):
  n=round(t*1000);return f'{n//3600000:02}:{n//60000%60:02}:{n//1000%60:02}{sep}{n%1000:03}'
 
 def lesson(w):
- p=next((ROOT/'s1/semester1_lessons').glob(f'w{w:02}_*.html'));s=p.read_text();match=re.search(r'const WEEK\s*=([\s\S]*?)</script>',s);assert match;src=match.group(0).replace('</script>','')
- d=json.loads(subprocess.check_output(['node','-e',src+';console.log(JSON.stringify(WEEK))'],text=True));return p,d
+ p=next((ROOT/'s1/semester1_lessons').glob(f'w{w:02}_*.html'));s=p.read_text(encoding='utf-8');match=re.search(r'const WEEK\s*=([\s\S]*?)</script>',s);assert match;src=match.group(0).replace('</script>','')
+ d=json.loads(subprocess.check_output(['node','-e',src+';console.log(JSON.stringify(WEEK))'],text=True,encoding='utf-8'));return p,d
 
 def render(w):
  title,scenes=CONTENT[w];p,lessondata=lesson(w);slug=f'w{w:02}';out=ASSETS/slug;out.mkdir(parents=True,exist_ok=True);cache=out/'.render-cache';cache.mkdir(exist_ok=True)
  terms=lessondata['vocab'][:3]
- data={'number':w,'week':slug.upper(),'title':title,'key_terms':[v['w']+' | '+v['py']+' | '+v['vn'] for v in terms],'sources':[str(p.relative_to(ROOT))],'reading_skill':lessondata['rSkill'],'writing_goal':lessondata['write']['goal'],'style_reference':'Original YouTube W06 HrXwF8WgQSc / W07 PH1PZgDCTFs / W08 Vb88oe_c1Qs; see reports/food-animations/style-reference.md','voice':'Microsoft Hanhan Desktop, zh-TW, rate -1','simplification':'課文概念示意；研究非個人保證；包裝與流程圖非實際產品；語文教學不取代個人營養或食品安全建議','scenes':[{'speech':s,'focus':f,'illustration':'subject objects with pencil reveal' if i<6 else 'subject object and writing notebook'} for i,(s,f) in enumerate(scenes)]}
- (out/'storyboard.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
- ps=subprocess.check_output(['wslpath','-w',str(ASSETS/'make_narration.ps1')],text=True).strip();folder=subprocess.check_output(['wslpath','-w',str(out)],text=True).strip()
- subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',ps,'-Folder',folder],check=True,capture_output=True)
+ data={'number':w,'week':slug.upper(),'title':title,'key_terms':[v['w']+' | '+v['py']+' | '+v['vn'] for v in terms],'sources':[p.relative_to(ROOT).as_posix()],'reading_skill':lessondata['rSkill'],'writing_goal':lessondata['write']['goal'],'style_reference':'Original YouTube W06 HrXwF8WgQSc / W07 PH1PZgDCTFs / W08 Vb88oe_c1Qs; see reports/food-animations/style-reference.md','voice':VOICE_LABEL if VOICE_DIR else 'Microsoft Hanhan Desktop, zh-TW, rate -1','simplification':'課文概念示意；研究非個人保證；包裝與流程圖非實際產品；語文教學不取代個人營養或食品安全建議','scenes':[{'speech':s,'focus':f,'illustration':'subject objects with pencil reveal' if i<6 else 'subject object and writing notebook'} for i,(s,f) in enumerate(scenes)]}
+ (out/'storyboard.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+ if VOICE_DIR:
+  # Pre-recorded narration (one wav per scene, same format): FOOD_VOICE_DIR/wNN/speech-000.wav ...
+  for i in range(len(scenes)):shutil.copyfile(Path(VOICE_DIR)/slug/f'speech-{i:03}.wav',cache/f'speech-{i:03}.wav')
+ else:
+  ps=subprocess.check_output(['wslpath','-w',str(ASSETS/'make_narration.ps1')],text=True).strip();folder=subprocess.check_output(['wslpath','-w',str(out)],text=True).strip()
+  subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',ps,'-Folder',folder],check=True,capture_output=True)
  durations=[]
  with wave.open(str(cache/'speech-000.wav'),'rb') as f:params=f.getparams()
  with wave.open(str(cache/'narration.wav'),'wb') as f:
@@ -287,11 +293,11 @@ def render(w):
  for (s,focus),dur in zip(scenes,durations):cues.append({'start':start,'end':start+dur,'text':s});start+=dur
  total=math.ceil((start+2)*FPS)/FPS;assert 60<=total<=125,(w,total)
  data['timing']={'speech_seconds':start,'video_seconds':total,'cues':cues}
- (out/'storyboard.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+ (out/'storyboard.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
  for ext,sep in [('srt',','),('vtt','.')]:
   lines=['WEBVTT',''] if ext=='vtt' else []
   for i,c in enumerate(cues,1):lines += [str(i),stamp(c['start'],sep)+' --> '+stamp(c['end'],sep),'\n'.join(wrap(c['text'],25,860)),'']
-  (out/f'{slug}_animation.{ext}').write_text('\n'.join(lines)+'\n')
+  (out/f'{slug}_animation.{ext}').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
  bases=[base_frame(data,i) for i in range(len(scenes))];bases[0].save(out/'poster.jpg',quality=92)
  cmd=['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(FPS),'-i','pipe:0','-i',str(cache/'narration.wav'),'-af','apad','-t',str(total),'-c:v','libx264','-preset','veryfast','-crf','24','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart',str(out/f'{slug}_animation.mp4')]
  proc=subprocess.Popen(cmd,stdin=subprocess.PIPE);assert proc.stdin;i=0
@@ -311,8 +317,8 @@ def render(w):
    proc.stdin.write(im.tobytes())
  finally:proc.stdin.close()
  assert proc.wait()==0
- result={'week':slug,'duration':total,'path':str(out.relative_to(ROOT))}
- (out/'render-result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True)
+ result={'week':slug,'duration':total,'path':out.relative_to(ROOT).as_posix()}
+ (out/'render-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');print(json.dumps(result),flush=True)
  return result
 if __name__=='__main__':
  for w in (list(map(int,sys.argv[1:])) if len(sys.argv)>1 else CONTENT):render(w)
